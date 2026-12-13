@@ -1,3 +1,10 @@
+<div align="center">
+
+<img src="banner.png" width="100%" alt="HastaVaani Project Banner"/>
+
+<sub>Concept illustration — wearable hardware integration is under development.</sub>
+
+</div>
 # HastaVaani
 
 ### AI-Powered Two-Way Indian Sign Language Communication System
