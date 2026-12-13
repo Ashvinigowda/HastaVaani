@@ -375,6 +375,26 @@ The alphabet test split was reconstructed using the original training script def
 
 Real-world evaluation with ISL users and synchronized glove data remains necessary.
 
+
+<div align="center">
+
+<h3>Model Performance</h3>
+
+<img src="hastavaani-evaluation.png" width="90%" alt="Word Recognition Model Evaluation"/>
+
+<br><br>
+
+<h3>Dataset Distribution</h3>
+
+<img src="hastavaani-dataset.png" width="75%" alt="Training Validation and Testing Dataset Distribution"/>
+
+<br><br>
+
+<sub>Preliminary experimental results. Real-world validation remains pending.</sub>
+
+</div>
+
+
 ## 10. Project Structure
 
 ```text
