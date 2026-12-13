@@ -5,6 +5,24 @@
 <sub>Concept illustration — wearable hardware integration is under development.</sub>
 
 </div>
+
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Python-343A40?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/PyTorch-879589?style=for-the-badge&logo=pytorch&logoColor=white"/>
+<img src="https://img.shields.io/badge/MediaPipe-65776A?style=for-the-badge&logo=mediapipe&logoColor=white"/>
+<img src="https://img.shields.io/badge/OpenCV-8795A1?style=for-the-badge&logo=opencv&logoColor=white"/>
+<img src="https://img.shields.io/badge/ESP32-343A40?style=for-the-badge&logo=espressif&logoColor=white"/>
+
+<br>
+
+<img src="https://img.shields.io/badge/Domain-Assistive_Technology-A3B1A4?style=flat-square"/>
+<img src="https://img.shields.io/badge/Architecture-BiGRU_+_Attention-879589?style=flat-square"/>
+<img src="https://img.shields.io/badge/Status-In_Development-8795A1?style=flat-square"/>
+
+</div>
+
 # HastaVaani
 
 ### AI-Powered Two-Way Indian Sign Language Communication System
