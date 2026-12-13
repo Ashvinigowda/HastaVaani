@@ -401,6 +401,54 @@ The original dataset creators retain their respective rights. Dataset licenses a
 > Real-world validation and physical wearable
 > integration remain under development.
 
+
+## System Architecture
+
+HastaVaani is designed as a two-way Indian Sign Language
+communication system, combining computer vision,
+deep learning, speech recognition and planned wearable
+sensor integration.
+
+```mermaid
+flowchart TD
+
+    subgraph S1["SIGN TO SPEECH"]
+        A["Camera Input"] --> C["Feature Extraction"]
+        B["ESP32 Smart Glove - Planned"] -.-> C
+        C --> D["BiGRU + Attention"]
+        D --> E["Confidence Filtering"]
+        E --> F["Sentence Formation"]
+        F --> G["Text and Speech Output"]
+    end
+
+    subgraph S2["SPEECH TO SIGN"]
+        H["Microphone Input"] --> I["Whisper Speech Recognition"]
+        I --> J["Text Processing"]
+        J --> K["ISL Grammar Processing"]
+        K --> L["Sign Library"]
+        L --> M["Sign Video Output"]
+    end
+
+    G --> N["Accessible Communication"]
+    M --> N
+
+    classDef input fill:#D6D0C6,stroke:#879589,color:#343A40
+    classDef process fill:#E4E8E1,stroke:#879589,color:#343A40
+    classDef output fill:#A3B1A4,stroke:#65776A,color:#343A40
+    classDef planned fill:#F5F3EF,stroke:#879589,stroke-dasharray:5 5,color:#343A40
+    classDef final fill:#343A40,stroke:#343A40,color:#FFFFFF
+
+    class A,H input
+    class B planned
+    class C,D,E,F,I,J,K,L process
+    class G,M output
+    class N final
+```
+
+> The physical ESP32-based smart glove is currently
+> under development. The architecture illustrates
+> the intended end-to-end system.
+
 ---
 
 
