@@ -1,3 +1,4 @@
+![Uploading HastaVaani_ Sign Language Meets AI.png…]()
 # HastaVaani
 
 ### AI-Powered Two-Way Indian Sign Language Communication System
