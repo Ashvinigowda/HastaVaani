@@ -1,0 +1,561 @@
+{
+  "alphabets": {
+    "1": [
+      "media/alphabets/1/sign.jpg"
+    ],
+    "2": [
+      "media/alphabets/2/sign.jpg"
+    ],
+    "3": [
+      "media/alphabets/3/sign.jpg"
+    ],
+    "4": [
+      "media/alphabets/4/sign.jpg"
+    ],
+    "5": [
+      "media/alphabets/5/sign.jpg"
+    ],
+    "6": [
+      "media/alphabets/6/sign.jpg"
+    ],
+    "7": [
+      "media/alphabets/7/sign.jpg"
+    ],
+    "8": [
+      "media/alphabets/8/sign.jpg"
+    ],
+    "9": [
+      "media/alphabets/9/sign.jpg"
+    ],
+    "A": [
+      "media/alphabets/A/sign.jpg"
+    ],
+    "B": [
+      "media/alphabets/B/sign.jpg"
+    ],
+    "C": [
+      "media/alphabets/C/sign.jpg"
+    ],
+    "D": [
+      "media/alphabets/D/sign.jpg"
+    ],
+    "E": [
+      "media/alphabets/E/sign.jpg"
+    ],
+    "F": [
+      "media/alphabets/F/sign.jpg"
+    ],
+    "G": [
+      "media/alphabets/G/sign.jpg"
+    ],
+    "H": [
+      "media/alphabets/H/sign.jpg"
+    ],
+    "I": [
+      "media/alphabets/I/sign.jpg"
+    ],
+    "J": [
+      "media/alphabets/J/sign.jpg"
+    ],
+    "K": [
+      "media/alphabets/K/sign.jpg"
+    ],
+    "L": [
+      "media/alphabets/L/sign.jpg"
+    ],
+    "M": [
+      "media/alphabets/M/sign.jpg"
+    ],
+    "N": [
+      "media/alphabets/N/sign.jpg"
+    ],
+    "O": [
+      "media/alphabets/O/sign.jpg"
+    ],
+    "P": [
+      "media/alphabets/P/sign.jpg"
+    ],
+    "Q": [
+      "media/alphabets/Q/sign.jpg"
+    ],
+    "R": [
+      "media/alphabets/R/sign.jpg"
+    ],
+    "S": [
+      "media/alphabets/S/sign.jpg"
+    ],
+    "T": [
+      "media/alphabets/T/sign.jpg"
+    ],
+    "U": [
+      "media/alphabets/U/sign.jpg"
+    ],
+    "V": [
+      "media/alphabets/V/sign.jpg"
+    ],
+    "W": [
+      "media/alphabets/W/sign.jpg"
+    ],
+    "X": [
+      "media/alphabets/X/sign.jpg"
+    ],
+    "Y": [
+      "media/alphabets/Y/sign.jpg"
+    ],
+    "Z": [
+      "media/alphabets/Z/sign.jpg"
+    ]
+  },
+  "words": {
+    "actor": [
+      "media/words/actor/sign.mp4"
+    ],
+    "adult": [
+      "media/words/adult/sign.mp4"
+    ],
+    "afternoon": [
+      "media/words/afternoon/sign.mp4"
+    ],
+    "alright": [
+      "media/words/alright/sign.mov"
+    ],
+    "artist": [
+      "media/words/artist/sign.mp4"
+    ],
+    "author": [
+      "media/words/author/sign.mp4"
+    ],
+    "baby": [
+      "media/words/baby/sign.mov"
+    ],
+    "bag": [
+      "media/words/bag/sign.mov"
+    ],
+    "bank": [
+      "media/words/bank/sign.mov"
+    ],
+    "bathroom": [
+      "media/words/bathroom/sign.mp4"
+    ],
+    "bed": [
+      "media/words/bed/sign.mp4"
+    ],
+    "bedroom": [
+      "media/words/bedroom/sign.mov"
+    ],
+    "book": [
+      "media/words/book/sign.mp4"
+    ],
+    "box": [
+      "media/words/box/sign.mov"
+    ],
+    "boy": [
+      "media/words/boy/sign.mp4"
+    ],
+    "brother": [
+      "media/words/brother/sign.mp4"
+    ],
+    "card": [
+      "media/words/card/sign.mp4"
+    ],
+    "chair": [
+      "media/words/chair/sign.mp4"
+    ],
+    "child": [
+      "media/words/child/sign.mov"
+    ],
+    "city": [
+      "media/words/city/sign.mov"
+    ],
+    "come": [
+      "media/words/come/sign.mp4"
+    ],
+    "court": [
+      "media/words/court/sign.mov"
+    ],
+    "crowd": [
+      "media/words/crowd/sign.mp4"
+    ],
+    "daughter": [
+      "media/words/daughter/sign.mov"
+    ],
+    "doctor": [
+      "media/words/doctor/sign.mp4"
+    ],
+    "door": [
+      "media/words/door/sign.mov"
+    ],
+    "dream": [
+      "media/words/dream/sign.mp4"
+    ],
+    "drink": [
+      "media/words/drink/sign.mp4"
+    ],
+    "eat": [
+      "media/words/eat/sign.mp4"
+    ],
+    "evening": [
+      "media/words/evening/sign.mov"
+    ],
+    "family": [
+      "media/words/family/sign.mov"
+    ],
+    "father": [
+      "media/words/father/sign.mp4"
+    ],
+    "food": [
+      "media/words/food/sign.mp4"
+    ],
+    "friday": [
+      "media/words/friday/sign.mp4"
+    ],
+    "friend": [
+      "media/words/friend/sign.mp4"
+    ],
+    "gift": [
+      "media/words/gift/sign.mp4"
+    ],
+    "girl": [
+      "media/words/girl/sign.mov"
+    ],
+    "go": [
+      "media/words/go/sign.mp4"
+    ],
+    "good_afternoon": [
+      "media/words/good_afternoon/sign.mov"
+    ],
+    "good_evening": [
+      "media/words/good_evening/sign.mov"
+    ],
+    "good_morning": [
+      "media/words/good_morning/sign.mov"
+    ],
+    "good_night": [
+      "media/words/good_night/sign.mov"
+    ],
+    "goodbye": [
+      "media/words/goodbye/sign.mp4"
+    ],
+    "grandfather": [
+      "media/words/grandfather/sign.mp4"
+    ],
+    "grandmother": [
+      "media/words/grandmother/sign.mov"
+    ],
+    "ground": [
+      "media/words/ground/sign.mov"
+    ],
+    "he": [
+      "media/words/he/sign.mp4"
+    ],
+    "hello": [
+      "media/words/hello/sign.mp4"
+    ],
+    "help": [
+      "media/words/help/sign.mp4"
+    ],
+    "home": [
+      "media/words/home/sign.mp4"
+    ],
+    "hospital": [
+      "media/words/hospital/sign.mp4"
+    ],
+    "hour": [
+      "media/words/hour/sign.mp4"
+    ],
+    "house": [
+      "media/words/house/sign.mov"
+    ],
+    "how_are_you": [
+      "media/words/how_are_you/sign.mov"
+    ],
+    "husband": [
+      "media/words/husband/sign.mov"
+    ],
+    "i": [
+      "media/words/i/sign.mov"
+    ],
+    "india": [
+      "media/words/india/sign.mov"
+    ],
+    "it": [
+      "media/words/it/sign.mov"
+    ],
+    "job": [
+      "media/words/job/sign.mp4"
+    ],
+    "key": [
+      "media/words/key/sign.mp4"
+    ],
+    "king": [
+      "media/words/king/sign.mp4"
+    ],
+    "kitchen": [
+      "media/words/kitchen/sign.mp4"
+    ],
+    "lawyer": [
+      "media/words/lawyer/sign.mp4"
+    ],
+    "letter": [
+      "media/words/letter/sign.mp4"
+    ],
+    "library": [
+      "media/words/library/sign.mov"
+    ],
+    "location": [
+      "media/words/location/sign.mov"
+    ],
+    "lock": [
+      "media/words/lock/sign.mp4"
+    ],
+    "man": [
+      "media/words/man/sign.mp4"
+    ],
+    "manager": [
+      "media/words/manager/sign.mp4"
+    ],
+    "market": [
+      "media/words/market/sign.mp4"
+    ],
+    "me": [
+      "media/words/me/sign.mp4"
+    ],
+    "minute": [
+      "media/words/minute/sign.mov"
+    ],
+    "monday": [
+      "media/words/monday/sign.mp4"
+    ],
+    "month": [
+      "media/words/month/sign.mp4"
+    ],
+    "morning": [
+      "media/words/morning/sign.mov"
+    ],
+    "mother": [
+      "media/words/mother/sign.mp4"
+    ],
+    "neighbour": [
+      "media/words/neighbour/sign.mov"
+    ],
+    "night": [
+      "media/words/night/sign.mov"
+    ],
+    "no": [
+      "media/words/no/sign.mp4"
+    ],
+    "office": [
+      "media/words/office/sign.mov"
+    ],
+    "okay": [
+      "media/words/okay/sign.mp4"
+    ],
+    "page": [
+      "media/words/page/sign.mov"
+    ],
+    "paint": [
+      "media/words/paint/sign.mp4"
+    ],
+    "paper": [
+      "media/words/paper/sign.mp4"
+    ],
+    "parent": [
+      "media/words/parent/sign.mp4"
+    ],
+    "park": [
+      "media/words/park/sign.mov"
+    ],
+    "patient": [
+      "media/words/patient/sign.mp4"
+    ],
+    "pen": [
+      "media/words/pen/sign.mp4"
+    ],
+    "pencil": [
+      "media/words/pencil/sign.mp4"
+    ],
+    "photograph": [
+      "media/words/photograph/sign.mp4"
+    ],
+    "player": [
+      "media/words/player/sign.mp4"
+    ],
+    "please": [
+      "media/words/please/sign.mp4"
+    ],
+    "pleased": [
+      "media/words/pleased/sign.mov"
+    ],
+    "police": [
+      "media/words/police/sign.mp4"
+    ],
+    "president": [
+      "media/words/president/sign.mp4"
+    ],
+    "priest": [
+      "media/words/priest/sign.mp4"
+    ],
+    "queen": [
+      "media/words/queen/sign.mov"
+    ],
+    "read": [
+      "media/words/read/sign.mp4"
+    ],
+    "reporter": [
+      "media/words/reporter/sign.mp4"
+    ],
+    "restaurant": [
+      "media/words/restaurant/sign.mov"
+    ],
+    "ring": [
+      "media/words/ring/sign.mp4"
+    ],
+    "saturday": [
+      "media/words/saturday/sign.mov"
+    ],
+    "school": [
+      "media/words/school/sign.mp4"
+    ],
+    "second": [
+      "media/words/second/sign.mov"
+    ],
+    "secretary": [
+      "media/words/secretary/sign.mp4"
+    ],
+    "she": [
+      "media/words/she/sign.mp4"
+    ],
+    "sister": [
+      "media/words/sister/sign.mp4"
+    ],
+    "sit": [
+      "media/words/sit/sign.mp4"
+    ],
+    "soap": [
+      "media/words/soap/sign.mp4"
+    ],
+    "soldier": [
+      "media/words/soldier/sign.mp4"
+    ],
+    "son": [
+      "media/words/son/sign.mp4"
+    ],
+    "sorry": [
+      "media/words/sorry/sign.mp4"
+    ],
+    "stand": [
+      "media/words/stand/sign.mp4"
+    ],
+    "stop": [
+      "media/words/stop/sign.mp4"
+    ],
+    "store_or_shop": [
+      "media/words/store_or_shop/sign.mov"
+    ],
+    "street_or_road": [
+      "media/words/street_or_road/sign.mov"
+    ],
+    "student": [
+      "media/words/student/sign.mp4"
+    ],
+    "sunday": [
+      "media/words/sunday/sign.mov"
+    ],
+    "table": [
+      "media/words/table/sign.mp4"
+    ],
+    "tea": [
+      "media/words/tea/sign.mp4"
+    ],
+    "teacher": [
+      "media/words/teacher/sign.mp4"
+    ],
+    "telephone": [
+      "media/words/telephone/sign.mov"
+    ],
+    "temple": [
+      "media/words/temple/sign.mov"
+    ],
+    "thank_you": [
+      "media/words/thank_you/sign.mp4"
+    ],
+    "they": [
+      "media/words/they/sign.mov"
+    ],
+    "thursday": [
+      "media/words/thursday/sign.mp4"
+    ],
+    "time": [
+      "media/words/time/sign.mov"
+    ],
+    "today": [
+      "media/words/today/sign.mp4"
+    ],
+    "tomorrow": [
+      "media/words/tomorrow/sign.mov"
+    ],
+    "tool": [
+      "media/words/tool/sign.mp4"
+    ],
+    "train_station": [
+      "media/words/train_station/sign.mov"
+    ],
+    "tuesday": [
+      "media/words/tuesday/sign.mp4"
+    ],
+    "university": [
+      "media/words/university/sign.mov"
+    ],
+    "waiter": [
+      "media/words/waiter/sign.mp4"
+    ],
+    "water": [
+      "media/words/water/sign.mp4"
+    ],
+    "we": [
+      "media/words/we/sign.mov"
+    ],
+    "wednesday": [
+      "media/words/wednesday/sign.mp4"
+    ],
+    "week": [
+      "media/words/week/sign.mov"
+    ],
+    "what": [
+      "media/words/what/sign.mp4"
+    ],
+    "when": [
+      "media/words/when/sign.mp4"
+    ],
+    "where": [
+      "media/words/where/sign.mp4"
+    ],
+    "wife": [
+      "media/words/wife/sign.mp4"
+    ],
+    "window": [
+      "media/words/window/sign.mp4"
+    ],
+    "woman": [
+      "media/words/woman/sign.mp4"
+    ],
+    "write": [
+      "media/words/write/sign.mp4"
+    ],
+    "year": [
+      "media/words/year/sign.mov"
+    ],
+    "yes": [
+      "media/words/yes/sign.mp4"
+    ],
+    "yesterday": [
+      "media/words/yesterday/sign.mov"
+    ],
+    "you": [
+      "media/words/you/sign.mp4"
+    ],
+    "you_plural": [
+      "media/words/you_plural/sign.mov"
+    ]
+  }
+}

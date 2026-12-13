@@ -1,0 +1,16 @@
+{
+    "model": "camera_words_v3.pt",
+    "split": "test",
+    "total_samples": 338,
+    "confidence_threshold": 0.8,
+    "margin_threshold": 0.0,
+    "original_accuracy": 0.8047337278106509,
+    "accepted_accuracy": 0.9288888888888889,
+    "coverage": 0.665680473372781,
+    "accepted": 225,
+    "accepted_correct": 209,
+    "accepted_wrong": 16,
+    "rejected": 113,
+    "rejected_correct": 63,
+    "rejected_wrong": 50
+}

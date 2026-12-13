@@ -1,0 +1,13 @@
+{
+    "model": "camera.pt",
+    "threshold": 0.95,
+    "total_samples": 30,
+    "accepted": 1,
+    "rejected": 29,
+    "rejection_rate": 0.9666666666666667,
+    "false_acceptance_rate": 0.03333333333333333,
+    "average_confidence": 0.4803520143032074,
+    "false_predictions": {
+        "S": 1
+    }
+}

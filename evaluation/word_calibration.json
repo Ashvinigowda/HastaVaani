@@ -1,0 +1,17 @@
+{
+    "confidence_threshold": 0.8,
+    "margin_threshold": 0.0,
+    "known_accuracy": 0.9310344827586207,
+    "known_coverage": 0.6863905325443787,
+    "known_accepted": 232,
+    "known_correct": 216,
+    "known_wrong": 16,
+    "unknown_rejection": 0.8666666666666667,
+    "unknown_accepted": 6,
+    "unknown_rejected": 39,
+    "model": "camera_words_v3.pt",
+    "known_split": "validation",
+    "known_samples": 338,
+    "unknown_samples": 45,
+    "all_targets_met": true
+}

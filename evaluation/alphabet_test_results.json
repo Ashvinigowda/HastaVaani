@@ -1,0 +1,73 @@
+{
+    "model": "camera.pt",
+    "split": "reconstructed_default",
+    "test_groups": [
+        2,
+        3,
+        4
+    ],
+    "classes": 35,
+    "test_samples": 4200,
+    "accuracy": 0.9980952380952381,
+    "macro_f1": 0.9980951636857394,
+    "average_confidence": 0.9621799882004658,
+    "unknown_samples": 45,
+    "threshold_results": [
+        {
+            "threshold": 0.5,
+            "accepted_accuracy": 0.9985707479752263,
+            "coverage": 0.9995238095238095,
+            "unknown_rejection": 0.4222222222222222,
+            "accepted": 4198
+        },
+        {
+            "threshold": 0.6,
+            "accepted_accuracy": 0.9990467111534795,
+            "coverage": 0.9990476190476191,
+            "unknown_rejection": 0.5777777777777777,
+            "accepted": 4196
+        },
+        {
+            "threshold": 0.7,
+            "accepted_accuracy": 0.999284862932062,
+            "coverage": 0.9988095238095238,
+            "unknown_rejection": 0.6222222222222222,
+            "accepted": 4195
+        },
+        {
+            "threshold": 0.75,
+            "accepted_accuracy": 0.9992846924177397,
+            "coverage": 0.9985714285714286,
+            "unknown_rejection": 0.6444444444444445,
+            "accepted": 4194
+        },
+        {
+            "threshold": 0.8,
+            "accepted_accuracy": 0.9992846924177397,
+            "coverage": 0.9985714285714286,
+            "unknown_rejection": 0.6888888888888889,
+            "accepted": 4194
+        },
+        {
+            "threshold": 0.85,
+            "accepted_accuracy": 0.9992846924177397,
+            "coverage": 0.9985714285714286,
+            "unknown_rejection": 0.8,
+            "accepted": 4194
+        },
+        {
+            "threshold": 0.9,
+            "accepted_accuracy": 0.9992836676217765,
+            "coverage": 0.9971428571428571,
+            "unknown_rejection": 0.8888888888888888,
+            "accepted": 4188
+        },
+        {
+            "threshold": 0.95,
+            "accepted_accuracy": 0.9995207284926911,
+            "coverage": 0.9935714285714285,
+            "unknown_rejection": 0.9333333333333333,
+            "accepted": 4173
+        }
+    ]
+}

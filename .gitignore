@@ -1,0 +1,57 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Large datasets and local media
+archive/
+INCLUDE/
+include_dataset/
+include_extracted/
+isl_words/
+clips/
+*.npz
+*.sqlite
+*.rar
+*.zip
+
+# Local sign library paths
+data/sign_library.json
+
+# Model files pending redistribution checks
+*.pt
+*.pth
+
+# Backup and previous versions
+*_backup.py
+*_before_*.py
+*_working.py
+*_v1.py
+*_v2.py
+*_v3_crashed.py
+app_playback_controls.py
+app_speech_embedded.py
+app_text_embedded.py
+recognition_engine_calibrated.py
+recognition_engine_stable.py
+
+# Local settings and secrets
+.env
+.env.*
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Runtime sign media
+media/
+
+*_backup.json
