@@ -31,6 +31,37 @@ HastaVaani is an assistive communication system designed to bridge the communica
 
 The system combines computer vision, wearable sensors, artificial intelligence, speech recognition and text-to-speech technology.
 
+## Project at a Glance
+
+| Metric | Result |
+| :--- | :---: |
+| Word Categories | **141** |
+| Alphabet & Number Categories | **35** |
+| Word Model Test Accuracy | **80.47%** |
+| Accepted Prediction Accuracy | **92.89%** |
+| Accepted Prediction Coverage | **66.57%** |
+
+> These are preliminary experimental results.
+> Real-world validation and physical wearable
+> integration remain under development.
+
+## Contents
+
+- [1. Features](#1-features)
+- [2. Technology Stack](#2-technology-stack)
+- [3. System Architecture](#3-system-architecture)
+- [4. Installation](#4-installation)
+- [5. Required Model and Media Files](#5-required-model-and-media-files)
+- [6. Run the Application](#6-run-the-application)
+- [7. Hardware Requirements](#7-hardware-requirements)
+- [8. Hardware Testing and Integration](#8-hardware-testing-and-integration)
+- [9. Preliminary Evaluation Results](#9-preliminary-evaluation-results)
+- [10. Project Structure](#10-project-structure)
+- [11. Potential Applications](#11-potential-applications)
+- [12. Development Status](#12-development-status)
+- [13. Known Limitations](#13-known-limitations)
+- [14. Dataset Acknowledgements](#14-dataset-acknowledgements)
+
 ## 1. Features
 
 ### Sign to Speech
@@ -92,6 +123,50 @@ Text to Sign:
 
 Text Input → Word Matching → Sign Videos / Fingerspelling
 
+```mermaid
+flowchart TD
+
+    subgraph S1["SIGN TO SPEECH"]
+        A["Camera Input"] --> C["Feature Extraction"]
+        B["ESP32 Smart Glove - Planned"] -.-> C
+        C --> D["BiGRU + Attention"]
+        D --> E["Confidence Filtering"]
+        E --> F["Sentence Formation"]
+        F --> G["Text and Speech Output"]
+    end
+
+    subgraph S2["SPEECH TO SIGN"]
+        H["Microphone Input"] --> I["Whisper Speech Recognition"]
+        I --> J["Text Processing"]
+        J --> K["Basic Grammar Correction"]
+        K --> L["Sign Library"]
+        L --> M["Sign Video Output"]
+    end
+
+    subgraph S3["TEXT TO SIGN"]
+        P["Text Input"] --> Q["Word Matching"]
+        Q --> R["Sign Videos or Fingerspelling"]
+    end
+
+    R --> N
+    G --> N["Accessible Communication"]
+    M --> N
+
+    classDef input fill:#D6D0C6,stroke:#879589,color:#343A40
+    classDef process fill:#E4E8E1,stroke:#879589,color:#343A40
+    classDef output fill:#A3B1A4,stroke:#65776A,color:#343A40
+    classDef planned fill:#F5F3EF,stroke:#879589,stroke-dasharray:5 5,color:#343A40
+    classDef final fill:#343A40,stroke:#343A40,color:#FFFFFF
+
+    class A,H,P input
+    class B planned
+    class C,D,E,F,I,J,K,L,Q process
+    class G,M,R output
+    class N final
+```
+
+> The physical ESP32 smart glove is under development; the diagram includes the intended integration.
+
 ## 4. Installation
 
 ### Prerequisites
@@ -109,7 +184,7 @@ Text Input → Word Matching → Sign Videos / Fingerspelling
 Copy the repository URL from GitHub and run:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Ashvinigowda/HastaVaani.git
 cd HastaVaani
 ```
 
@@ -384,72 +459,5 @@ The project uses Indian Sign Language datasets, including INCLUDE, isolated ISL 
 The original dataset creators retain their respective rights. Dataset licenses and redistribution permissions must be verified before sharing associated media or trained checkpoints.
 
 ---
-
----
-
-## Project at a Glance
-
-| Metric | Result |
-| :--- | :---: |
-| Word Categories | **141** |
-| Alphabet & Number Categories | **35** |
-| Word Model Test Accuracy | **80.47%** |
-| Accepted Prediction Accuracy | **92.89%** |
-| Accepted Prediction Coverage | **66.57%** |
-
-> These are preliminary experimental results.
-> Real-world validation and physical wearable
-> integration remain under development.
-
-
-## System Architecture
-
-HastaVaani is designed as a two-way Indian Sign Language
-communication system, combining computer vision,
-deep learning, speech recognition and planned wearable
-sensor integration.
-
-```mermaid
-flowchart TD
-
-    subgraph S1["SIGN TO SPEECH"]
-        A["Camera Input"] --> C["Feature Extraction"]
-        B["ESP32 Smart Glove - Planned"] -.-> C
-        C --> D["BiGRU + Attention"]
-        D --> E["Confidence Filtering"]
-        E --> F["Sentence Formation"]
-        F --> G["Text and Speech Output"]
-    end
-
-    subgraph S2["SPEECH TO SIGN"]
-        H["Microphone Input"] --> I["Whisper Speech Recognition"]
-        I --> J["Text Processing"]
-        J --> K["ISL Grammar Processing"]
-        K --> L["Sign Library"]
-        L --> M["Sign Video Output"]
-    end
-
-    G --> N["Accessible Communication"]
-    M --> N
-
-    classDef input fill:#D6D0C6,stroke:#879589,color:#343A40
-    classDef process fill:#E4E8E1,stroke:#879589,color:#343A40
-    classDef output fill:#A3B1A4,stroke:#65776A,color:#343A40
-    classDef planned fill:#F5F3EF,stroke:#879589,stroke-dasharray:5 5,color:#343A40
-    classDef final fill:#343A40,stroke:#343A40,color:#FFFFFF
-
-    class A,H input
-    class B planned
-    class C,D,E,F,I,J,K,L process
-    class G,M output
-    class N final
-```
-
-> The physical ESP32-based smart glove is currently
-> under development. The architecture illustrates
-> the intended end-to-end system.
-
----
-
 
 **HastaVaani — Bridging communication through technology.**
