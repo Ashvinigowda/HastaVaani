@@ -385,4 +385,23 @@ The original dataset creators retain their respective rights. Dataset licenses a
 
 ---
 
+---
+
+## Project at a Glance
+
+| Metric | Result |
+| :--- | :---: |
+| Word Categories | **141** |
+| Alphabet & Number Categories | **35** |
+| Word Model Test Accuracy | **80.47%** |
+| Accepted Prediction Accuracy | **92.89%** |
+| Accepted Prediction Coverage | **66.57%** |
+
+> These are preliminary experimental results.
+> Real-world validation and physical wearable
+> integration remain under development.
+
+---
+
+
 **HastaVaani — Bridging communication through technology.**
