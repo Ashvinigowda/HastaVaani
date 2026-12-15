@@ -4,6 +4,7 @@ import threading
 import subprocess
 import queue
 import sys
+import time
 
 from pathlib import Path
 from PIL import Image, ImageTk
@@ -71,6 +72,7 @@ class HastaVaani(ctk.CTk):
         )
 
         self.camera_image = None
+        self.last_prediction_display = None
         self.last_translation = ""
         self.playback_ready = False
 
@@ -821,6 +823,7 @@ class HastaVaani(ctk.CTk):
 
         self.commands = queue.Queue()
         self.frames = queue.Queue(maxsize=1)
+        self.last_prediction_display = None
 
         self.start_button.configure(
             state="disabled"
@@ -938,37 +941,39 @@ class HastaVaani(ctk.CTk):
 
         try:
 
-            engine = RecognitionEngine(
-                checkpoint,
-                threshold
-            )
-
-            engine.auto_speak = auto_speak
-
-            self.engine = engine
-
+            started = time.perf_counter()
+            self.messages.put(("status", "Opening camera..."))
+            backends = [cv2.CAP_DSHOW, cv2.CAP_MSMF] if sys.platform == "win32" else [cv2.CAP_ANY]
+            first_frame = None
+            for backend in backends:
+                if self.stop_event.is_set():
+                    return
+                cap = cv2.VideoCapture(0, backend)
+                if cap.isOpened():
+                    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+                    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+                    ok, first_frame = cap.read()
+                    if ok and first_frame is not None:
+                        break
+                cap.release()
+                cap = None
+            if cap is None:
+                raise RuntimeError("Unable to open webcam")
+            camera_time = time.perf_counter() - started
+            self.messages.put(("log", f"Camera ({cap.getBackendName()}): {camera_time:.2f}s"))
             if self.stop_event.is_set():
                 return
-
-            self.messages.put(
-                ("status", "Opening camera...")
-            )
-
-            cap = cv2.VideoCapture(0)
-
-            if not cap.isOpened():
-
-                raise RuntimeError(
-                    "Unable to open webcam"
-                )
-
-            cap.set(
-                cv2.CAP_PROP_FRAME_WIDTH, 640
-            )
-
-            cap.set(
-                cv2.CAP_PROP_FRAME_HEIGHT, 480
-            )
+            self.messages.put(("status", "Loading AI model..."))
+            model_start = time.perf_counter()
+            engine = RecognitionEngine(checkpoint, threshold)
+            engine.auto_speak = auto_speak
+            self.engine = engine
+            self.messages.put(("log", f"AI initialization: {time.perf_counter() - model_start:.2f}s"))
+            if self.stop_event.is_set():
+                return
+            self.messages.put(("log", f"Startup total: {time.perf_counter() - started:.2f}s"))
+            fps_start = time.perf_counter()
+            fps_frames = 0
 
             self.messages.put(
                 (
@@ -994,6 +999,12 @@ class HastaVaani(ctk.CTk):
                     )
 
                 result = engine.process_frame(frame)
+                fps_frames += 1
+                elapsed = time.perf_counter() - fps_start
+                if elapsed >= 5:
+                    self.messages.put(("status", f"Camera Running | {fps_frames / elapsed:.1f} FPS"))
+                    fps_start = time.perf_counter()
+                    fps_frames = 0
 
                 try:
                     self.frames.get_nowait()
@@ -1210,19 +1221,13 @@ class HastaVaani(ctk.CTk):
 
                     label = "Recognizing..."
 
-                self.prediction.configure(
-                    text=label
-                )
-
                 confidence = result["confidence"]
-
-                self.confidence.configure(
-                    text=f"Confidence: {confidence:.1%}"
-                )
-
-                self.confidence_bar.set(
-                    confidence
-                )
+                display = (label, round(confidence, 3))
+                if display != self.last_prediction_display:
+                    self.prediction.configure(text=label)
+                    self.confidence.configure(text=f"Confidence: {confidence:.1%}")
+                    self.confidence_bar.set(confidence)
+                    self.last_prediction_display = display
 
                 self.set_sentence(
                     result["sentence"]
