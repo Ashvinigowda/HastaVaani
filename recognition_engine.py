@@ -1,4 +1,3 @@
-
 import collections
 import json
 import time
@@ -14,6 +13,7 @@ from config import (
 )
 
 from camera import HandTracker
+from gesture_segmenter import GestureSegmenter
 from features import resample_with_gaps
 from models import SignNet
 from speech import Speaker
@@ -78,6 +78,11 @@ class RecognitionEngine:
         )
 
         self.load_calibration()
+
+        self.segmenter = (
+            None if self.is_alphabet
+            else GestureSegmenter()
+        )
 
         # Stability configuration
 
@@ -251,6 +256,11 @@ class RecognitionEngine:
 
         hand_present = feat is not None
 
+        if not self.is_alphabet:
+            return self.process_word_frame(
+                frame, feat, now
+            )
+
         if hand_present:
 
             self.no_hand_since = None
@@ -323,6 +333,164 @@ class RecognitionEngine:
             "sentence": self.get_sentence(),
             "hand_present": hand_present
         }
+
+
+    # ============== WORD SEGMENTATION ==============
+
+    def process_word_frame(self, frame, feat, now):
+
+        previous_state = self.segmenter.state
+
+        sequence = self.segmenter.update(
+            feat, now
+        )
+
+        status = self.segmenter.get_status()
+
+        if (
+            previous_state == "IDLE"
+            and status["state"] == "RECORDING"
+        ):
+            self.reset_prediction()
+
+        if sequence is not None:
+
+            self.predict_complete_gesture(sequence)
+
+        elif (
+            previous_state == "RECORDING"
+            and status["state"] == "RELEASE"
+        ):
+
+            self.reset_prediction()
+
+            print("Gesture rejected: insufficient data")
+
+        frame = cv2.flip(frame, 1)
+
+        return {
+            "frame": frame,
+            "label": (
+                self.display_word(self.label)
+                if self.label else ""
+            ),
+            "confidence": self.confidence,
+            "margin": self.margin,
+            "sentence": self.get_sentence(),
+            "hand_present": feat is not None,
+            "gesture_state": status["state"]
+        }
+
+
+    def predict_complete_gesture(self, sequence):
+
+        sequence = np.asarray(
+            sequence,
+            dtype=np.float32
+        )
+
+        if sequence.shape != (SEQ_LEN, CAM_DIM):
+
+            self.reset_prediction()
+            return
+
+        if not np.isfinite(sequence).all():
+
+            self.reset_prediction()
+            return
+
+        cam_tensor = torch.tensor(
+            self.normalize(sequence[None]),
+            dtype=torch.float32
+        )
+
+        glove_tensor = torch.zeros(
+            (1, SEQ_LEN, GLOVE_DIM),
+            dtype=torch.float32
+        )
+
+        with torch.inference_mode():
+
+            logits = self.net(
+                glove_tensor,
+                cam_tensor
+            )
+
+            probabilities = torch.softmax(
+                logits,
+                dim=1
+            )[0]
+
+            values, indices = torch.topk(
+                probabilities,
+                k=min(3, self.n_classes)
+            )
+
+        self.confidence = float(values[0])
+
+        self.margin = (
+            self.confidence - float(values[1])
+        )
+
+        predicted = self.classes[int(indices[0])]
+
+        status = self.segmenter.get_status()
+
+        top_three = " | ".join(
+            f"{self.display_word(self.classes[int(i)])}: {float(v):.2%}"
+            for v, i in zip(values, indices)
+        )
+        print(f"[Top predictions] {top_three}")
+        print(
+            f"[Active settings] Threshold: {self.threshold:.2%} | "
+            f"Margin: {self.margin:.2%} | "
+            f"Required margin: {self.margin_threshold:.2%} | "
+            f"End: {status['last_reason']}"
+        )
+
+        accepted = (
+            self.confidence >= self.threshold
+            and self.margin >= self.margin_threshold
+            and predicted != "idle"
+        )
+
+        if not accepted:
+
+            self.label = (
+                "Gesture not recognized"
+                if self.confidence < 0.50 or predicted == "idle"
+                else f"Possible: {self.display_word(predicted)} (uncertain)"
+            )
+
+            print(
+                f"Uncertain gesture: {predicted} | "
+                f"Confidence: {self.confidence:.2%}"
+            )
+
+            return
+
+        self.label = predicted
+
+        self.words.append(predicted)
+
+        self.last_word = predicted
+
+        self.last_accept_time = time.monotonic()
+
+        spoken = self.display_word(predicted)
+
+        print(
+            f"Detected: {spoken} | "
+            f"Confidence: {self.confidence:.2%} | "
+            f"Margin: {self.margin:.2%} | "
+            f"Duration: {status['last_duration']:.2f}s | "
+            f"End: {status['last_reason']}"
+        )
+
+        if self.auto_speak:
+
+            self.speaker.say(spoken)
+
 
     # ============== AI PREDICTION ==============
 
@@ -498,6 +666,9 @@ class RecognitionEngine:
 
     def delete_last(self):
 
+        if self.segmenter is not None:
+            self.segmenter.reset()
+
         if self.words:
             self.words.pop()
 
@@ -505,6 +676,9 @@ class RecognitionEngine:
         self.reset_prediction()
 
     def clear(self):
+
+        if self.segmenter is not None:
+            self.segmenter.reset()
 
         self.words.clear()
         self.buffer.clear()
@@ -524,7 +698,15 @@ class RecognitionEngine:
 
         if value != self.threshold:
 
+            print(
+                f"[Threshold] Changed: "
+                f"{self.threshold:.1%} -> {value:.1%}",
+                flush=True
+            )
             self.threshold = value
+
+            if self.segmenter is not None:
+                self.segmenter.reset()
 
             self.buffer.clear()
             self.reset_prediction()
