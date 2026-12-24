@@ -71,6 +71,7 @@ class HastaVaani(ctk.CTk):
             value=True
         )
 
+        self.output_language = ctk.StringVar(value="English")
         self.camera_image = None
         self.last_prediction_display = None
         self.last_translation = ""
@@ -386,6 +387,11 @@ class HastaVaani(ctk.CTk):
             command=self.change_auto_speak
         )
 
+        self.language_label = ctk.CTkLabel(self.options, text="Output language")
+        self.language_selector = ctk.CTkOptionMenu(
+            self.options, values=["English", "Hindi", "Kannada"],
+            variable=self.output_language, command=self.change_language
+        )
         self.duration_label = ctk.CTkLabel(
             self.options,
             text="Recording duration (seconds)"
@@ -604,7 +610,7 @@ class HastaVaani(ctk.CTk):
 
         ctk.CTkLabel(
             footer,
-            text="Offline Mode | Glove Disconnected",
+            text="ISL Translator | Multilingual Speech",
             text_color=MUTED,
             font=("Segoe UI", 11)
         ).pack(side="right")
@@ -648,6 +654,8 @@ class HastaVaani(ctk.CTk):
             )
 
             self.auto_switch.pack(pady=5)
+            self.language_label.pack(pady=(4, 0))
+            self.language_selector.pack(fill="x", pady=3)
 
             self.start_button.configure(
                 text="Start Camera"
@@ -759,6 +767,10 @@ class HastaVaani(ctk.CTk):
                 ("auto_speak", self.auto_speak.get())
             )
 
+    def change_language(self, value):
+        if self.running:
+            self.commands.put(("language", value))
+
     def send_command(self, command):
 
         if (
@@ -868,7 +880,8 @@ class HastaVaani(ctk.CTk):
                 args=(
                     BASE / "models" / checkpoint,
                     self.threshold.get(),
-                    self.auto_speak.get()
+                    self.auto_speak.get(),
+                    self.output_language.get()
                 ),
                 daemon=True
             ).start()
@@ -933,7 +946,7 @@ class HastaVaani(ctk.CTk):
     # ================= CAMERA WORKER =================
 
     def camera_worker(
-        self, checkpoint, threshold, auto_speak
+        self, checkpoint, threshold, auto_speak, language
     ):
 
         cap = None
@@ -967,6 +980,7 @@ class HastaVaani(ctk.CTk):
             model_start = time.perf_counter()
             engine = RecognitionEngine(checkpoint, threshold)
             engine.auto_speak = auto_speak
+            engine.speaker.set_language(language)
             self.engine = engine
             self.messages.put(("log", f"AI initialization: {time.perf_counter() - model_start:.2f}s"))
             if self.stop_event.is_set():
@@ -1072,6 +1086,9 @@ class HastaVaani(ctk.CTk):
             elif command == "auto_speak":
 
                 engine.auto_speak = bool(value)
+
+            elif command == "language":
+                engine.speaker.set_language(value)
 
     # ================= TRANSLATION WORKER =================
 
@@ -1213,7 +1230,7 @@ class HastaVaani(ctk.CTk):
             else:
                 label = result["label"]
 
-                if not result["hand_present"]:
+                if not result["hand_present"] and not label:
 
                     label = "No hand detected"
 

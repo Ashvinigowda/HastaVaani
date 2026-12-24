@@ -17,6 +17,7 @@ from gesture_segmenter import GestureSegmenter
 from features import resample_with_gaps
 from models import SignNet
 from speech import Speaker
+from translations import translate
 from sentence import build_sentence, raw_sentence
 
 
@@ -227,6 +228,14 @@ class RecognitionEngine:
 
         return str(label).replace("_", " ")
 
+    def translated_label(self):
+        if not self.label:
+            return ""
+        text = self.display_word(self.label)
+        if self.is_alphabet or self.label not in self.classes:
+            return text
+        return translate(text, self.speaker.language)
+
     # ============== RESET STABILITY ==============
 
     def reset_stability(self):
@@ -326,8 +335,7 @@ class RecognitionEngine:
 
         return {
             "frame": frame,
-            "label": self.display_word(self.label)
-                     if self.label else "",
+            "label": self.translated_label(),
             "confidence": self.confidence,
             "margin": self.margin,
             "sentence": self.get_sentence(),
@@ -370,10 +378,7 @@ class RecognitionEngine:
 
         return {
             "frame": frame,
-            "label": (
-                self.display_word(self.label)
-                if self.label else ""
-            ),
+            "label": self.translated_label(),
             "confidence": self.confidence,
             "margin": self.margin,
             "sentence": self.get_sentence(),
@@ -458,8 +463,8 @@ class RecognitionEngine:
 
             self.label = (
                 "Gesture not recognized"
-                if self.confidence < 0.50 or predicted == "idle"
-                else f"Possible: {self.display_word(predicted)} (uncertain)"
+                if predicted == "idle"
+                else f"Possible: {translate(self.display_word(predicted), self.speaker.language)} (uncertain)"
             )
 
             print(
@@ -662,7 +667,11 @@ class RecognitionEngine:
         sentence = self.get_sentence()
 
         if sentence:
-            self.speaker.say(sentence)
+            if self.is_alphabet or self.speaker.language == "en":
+                self.speaker.say(sentence)
+            else:
+                for word in self.words:
+                    self.speaker.say(self.display_word(word))
 
     def delete_last(self):
 
