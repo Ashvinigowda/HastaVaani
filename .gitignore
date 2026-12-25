@@ -57,3 +57,7 @@ media/
 *_backup.json
 
 data/audio_cache/
+
+# Additional local backups
+*_backup[0-9]*.py
+requirements_before_v4.txt

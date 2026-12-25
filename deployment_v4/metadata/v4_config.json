@@ -1,0 +1,14 @@
+{
+  "version": "HastaVaani V4",
+  "primary_model": "bigru_v4_best.pt",
+  "architecture": "bigru_attention_v4",
+  "feature_dim": 308,
+  "n_classes": 141,
+  "target_fps": 20,
+  "confidence_threshold": 0.92,
+  "normalization_std_floor": 0.001,
+  "max_training_frames": 133,
+  "hand_tracking": true,
+  "face_tracking": true,
+  "body_tracking": false
+}

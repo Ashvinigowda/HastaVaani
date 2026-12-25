@@ -1,0 +1,38 @@
+{
+  "architecture": "bigru_attention_v4",
+  "epoch": 69,
+  "test_samples": 338,
+  "accuracy": 0.9408284023668639,
+  "macro_f1": 0.9162951705504897,
+  "top3_accuracy": 0.9792899408284024,
+  "threshold": 0.92,
+  "accepted": 253,
+  "correct_accepted": 250,
+  "incorrect_accepted": 3,
+  "rejected": 85,
+  "accepted_accuracy": 0.9881422924901185,
+  "coverage": 0.7485207100591716,
+  "correct_acceptance_rate": 0.7396449704142012,
+  "partial_results": {
+    "25%": {
+      "accuracy": 0.16272189349112426,
+      "accepted_accuracy": 0.0,
+      "coverage": 0.0029585798816568047
+    },
+    "50%": {
+      "accuracy": 0.8402366863905325,
+      "accepted_accuracy": 0.9629629629629629,
+      "coverage": 0.31952662721893493
+    },
+    "75%": {
+      "accuracy": 0.9408284023668639,
+      "accepted_accuracy": 0.9864253393665159,
+      "coverage": 0.6538461538461539
+    },
+    "100%": {
+      "accuracy": 0.9408284023668639,
+      "accepted_accuracy": 0.9881422924901185,
+      "coverage": 0.7485207100591716
+    }
+  }
+}
