@@ -61,3 +61,7 @@ data/audio_cache/
 # Additional local backups
 *_backup[0-9]*.py
 requirements_before_v4.txt
+
+/deployment_v41/
+/webcam_comparison_v41/
+/dataset_audit_v5/
